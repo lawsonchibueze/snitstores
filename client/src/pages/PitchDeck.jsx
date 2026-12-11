@@ -924,39 +924,35 @@ export default function PitchDeck() {
                 </div>
 
                 <div className="grid lg:grid-cols-12 gap-6 items-start">
-                  {/* Left: Itemized Cost Table */}
+                  {/* Left: All-Inclusive Lump Sum Package */}
                   <div className="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden">
                     <table className="w-full text-left border-collapse">
                       <thead>
                         <tr className="bg-[#10253B] text-white text-xs">
-                          <th className="py-3 px-4 font-bold">Deliverable</th>
-                          <th className="py-3 px-4 font-bold text-right">Investment (₦)</th>
+                          <th className="py-3 px-4 font-bold">Complete All-Inclusive Package</th>
+                          <th className="py-3 px-4 font-bold text-right">Status / Investment</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-200 text-xs">
-                        <tr>
-                          <td className="py-2.5 px-4 font-semibold text-slate-900">Custom Management System (ERP) — All 6 Modules</td>
-                          <td className="py-2.5 px-4 text-right font-bold text-slate-900">{showPricing ? '₦1,850,000' : '••••••'}</td>
-                        </tr>
-                        <tr>
-                          <td className="py-2.5 px-4 font-semibold text-slate-900">Paper Data Entry & Role-Based Staff Training</td>
-                          <td className="py-2.5 px-4 text-right font-bold text-slate-900">{showPricing ? '₦450,000' : '••••••'}</td>
-                        </tr>
-                        <tr>
-                          <td className="py-2.5 px-4 font-semibold text-slate-900">Professional Company Website (Plumbing + GP Tanks)</td>
-                          <td className="py-2.5 px-4 text-right font-bold text-slate-900">{showPricing ? '₦550,000' : '••••••'}</td>
-                        </tr>
-                        <tr>
-                          <td className="py-2.5 px-4 font-semibold text-slate-900">Nationwide Digital Marketing & SEO Launch</td>
-                          <td className="py-2.5 px-4 text-right font-bold text-slate-900">{showPricing ? '₦250,000' : '••••••'}</td>
-                        </tr>
-                        <tr>
-                          <td className="py-2.5 px-4 font-semibold text-slate-900">Cloud Hosting, Daily Backups & IT Support (Year 1)</td>
-                          <td className="py-2.5 px-4 text-right font-bold text-slate-900">{showPricing ? '₦400,000' : '••••••'}</td>
-                        </tr>
-                        <tr className="bg-slate-100/80">
-                          <td className="py-2.5 px-4 font-bold text-slate-700">Subtotal (Before VAT)</td>
-                          <td className="py-2.5 px-4 text-right font-extrabold text-slate-900">{showPricing ? '₦3,500,000' : 'Hidden'}</td>
+                        {[
+                          'Custom Management System (ERP) — All 6 Modules',
+                          'Paper Data Entry & Role-Based Staff Training',
+                          'Professional Company Website (Plumbing + GP Tanks)',
+                          'Nationwide Digital Marketing & SEO Launch',
+                          'Cloud Hosting, Daily Backups & IT Support (Year 1)',
+                        ].map((item) => (
+                          <tr key={item}>
+                            <td className="py-2.5 px-4 font-semibold text-slate-900">{item}</td>
+                            <td className="py-2.5 px-4 text-right">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">
+                                <CheckCircle2 className="w-3 h-3" /> Included
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                        <tr className="bg-slate-100/90">
+                          <td className="py-3 px-4 font-extrabold text-slate-800">All-Inclusive Lump Sum (Before VAT)</td>
+                          <td className="py-3 px-4 text-right font-extrabold text-sm text-[#10253B]">{showPricing ? '₦3,500,000' : 'Hidden'}</td>
                         </tr>
                         <tr>
                           <td className="py-2 px-4 text-slate-600">VAT (7.5%)</td>
