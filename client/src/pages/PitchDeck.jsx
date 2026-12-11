@@ -27,6 +27,8 @@ import {
   Home,
   FileCheck2,
   Banknote,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import BrandLogo from '../components/BrandLogo';
 
@@ -102,6 +104,7 @@ export default function PitchDeck() {
   const [slide, setSlide] = useState(0);
   const [selectedRoleIdx, setSelectedRoleIdx] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [showPricing, setShowPricing] = useState(false);
   const [touchStartX, setTouchStartX] = useState(null);
 
   const totalSlides = 10;
@@ -151,7 +154,7 @@ export default function PitchDeck() {
     'User Access & RBAC',
     'Dual Business Control',
     'Website, SEO & Data',
-    '3-Week Roadmap',
+    '8-Week Roadmap',
     'Investment & Go-Live',
   ];
 
@@ -184,6 +187,20 @@ export default function PitchDeck() {
         </div>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowPricing((v) => !v)}
+            aria-pressed={showPricing}
+            title="Toggle proposal pricing visibility"
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+              showPricing
+                ? 'bg-teal-500/20 text-teal-200 border-teal-400/40'
+                : 'bg-white/5 text-slate-300 hover:bg-white/10 border-white/15'
+            }`}
+          >
+            {showPricing ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+            <span className="hidden sm:inline">{showPricing ? 'Hide Prices' : 'Show Prices'}</span>
+          </button>
           <Link
             to="/"
             className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-200 hover:bg-white/10 border border-white/10 transition"
@@ -255,18 +272,34 @@ export default function PitchDeck() {
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                    <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 sm:p-4 border-l-4 border-l-teal-500 flex sm:block items-center justify-between">
-                      <p className="text-xl sm:text-2xl font-extrabold text-[#10253B]">₦3.2M</p>
-                      <p className="text-xs text-slate-500 sm:mt-0.5">One-off before 7.5% VAT</p>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowPricing((v) => !v)}
+                      className="text-left bg-slate-50 hover:bg-slate-100/80 border border-slate-200 rounded-2xl p-3.5 sm:p-4 border-l-4 border-l-teal-500 flex sm:block items-center justify-between transition cursor-pointer"
+                    >
+                      <p className="text-xl sm:text-2xl font-extrabold text-[#10253B]">
+                        {showPricing ? '₦3.5M' : 'Hidden'}
+                      </p>
+                      <p className="text-xs text-slate-500 sm:mt-0.5">
+                        {showPricing ? 'One-off before 7.5% VAT' : 'Click to show price'}
+                      </p>
+                    </button>
                     <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 sm:p-4 border-l-4 border-l-blue-600 flex sm:block items-center justify-between">
-                      <p className="text-xl sm:text-2xl font-extrabold text-[#10253B]">3 Weeks</p>
+                      <p className="text-xl sm:text-2xl font-extrabold text-[#10253B]">8 Weeks</p>
                       <p className="text-xs text-slate-500 sm:mt-0.5">Maximum to full go-live</p>
                     </div>
-                    <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 sm:p-4 border-l-4 border-l-indigo-600 flex sm:block items-center justify-between">
-                      <p className="text-xl sm:text-2xl font-extrabold text-[#10253B]">₦350k/yr</p>
-                      <p className="text-xs text-slate-500 sm:mt-0.5">Hosting & support (Yr 2+)</p>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowPricing((v) => !v)}
+                      className="text-left bg-slate-50 hover:bg-slate-100/80 border border-slate-200 rounded-2xl p-3.5 sm:p-4 border-l-4 border-l-indigo-600 flex sm:block items-center justify-between transition cursor-pointer"
+                    >
+                      <p className="text-xl sm:text-2xl font-extrabold text-[#10253B]">
+                        {showPricing ? '₦400k/yr' : 'Hidden'}
+                      </p>
+                      <p className="text-xs text-slate-500 sm:mt-0.5">
+                        {showPricing ? 'Annual hosting & support (Yr 2+)' : 'Click to show renewal'}
+                      </p>
+                    </button>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -796,24 +829,24 @@ export default function PitchDeck() {
               </div>
             )}
 
-            {/* SLIDE 8: 3-WEEK ROADMAP & 14 ACCEPTANCE TESTS */}
+            {/* SLIDE 8: 8-WEEK ROADMAP & 14 ACCEPTANCE TESTS */}
             {slide === 8 && (
               <div className="flex-1 flex flex-col justify-between gap-5">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-widest text-teal-600">08 · Fast Execution & Proof</p>
+                  <p className="text-xs font-bold uppercase tracking-widest text-teal-600">08 · Structured Execution & Proof</p>
                   <h2 className="text-3xl font-extrabold text-[#10253B] mt-1">
-                    Maximum 3 Weeks to Go-Live — Backed by 14 Live Acceptance Tests
+                    8 Weeks to Full Go-Live — Backed by 14 Live Acceptance Tests
                   </h2>
                 </div>
 
                 {/* Mobile Stacked Roadmap */}
                 <div className="md:hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5">
                   {[
-                    { name: 'Discovery & Workshops', color: 'bg-teal-500', tag: 'Days 1–3' },
-                    { name: 'ERP Build (Phases 1–8)', color: 'bg-[#10253B]', tag: 'Weeks 1–3' },
-                    { name: 'Company Website (Parallel)', color: 'bg-blue-600', tag: 'Weeks 1–3' },
-                    { name: 'Paper Data Entry & Training', color: 'bg-emerald-600', tag: 'Week 3' },
-                    { name: 'SEO Launch & Live Handover', color: 'bg-indigo-600', tag: 'Go-Live' },
+                    { name: 'Discovery & Workshops', color: 'bg-teal-500', tag: 'Week 1' },
+                    { name: 'ERP Build (Phases 1–8)', color: 'bg-[#10253B]', tag: 'Weeks 2–6' },
+                    { name: 'Company Website (Parallel)', color: 'bg-blue-600', tag: 'Weeks 2–6' },
+                    { name: 'Paper Data Entry & Training', color: 'bg-emerald-600', tag: 'Weeks 6–7' },
+                    { name: 'Acceptance Tests, SEO & Go-Live', color: 'bg-indigo-600', tag: 'Week 8' },
                   ].map((row) => (
                     <div key={row.name} className="flex items-center justify-between gap-3 bg-white p-3 rounded-xl border border-slate-200">
                       <span className="text-xs font-bold text-slate-800">{row.name}</span>
@@ -826,21 +859,21 @@ export default function PitchDeck() {
                 <div className="hidden md:block bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
                   <div className="grid grid-cols-12 text-[11px] font-bold uppercase text-slate-500 pb-1 border-b border-slate-200">
                     <div className="col-span-4">Workstream</div>
-                    <div className="col-span-2 text-center">Days 1–3</div>
-                    <div className="col-span-2 text-center">Week 1</div>
-                    <div className="col-span-2 text-center">Week 2</div>
-                    <div className="col-span-2 text-center">Week 3</div>
+                    <div className="col-span-2 text-center">Weeks 1–2</div>
+                    <div className="col-span-2 text-center">Weeks 3–4</div>
+                    <div className="col-span-2 text-center">Weeks 5–6</div>
+                    <div className="col-span-2 text-center">Weeks 7–8</div>
                   </div>
                   {[
-                    { name: 'Discovery & Workshops', start: 'col-start-5 col-span-2', color: 'bg-teal-500', tag: 'Days 1–3' },
-                    { name: 'ERP Build (Phases 1–8)', start: 'col-start-6 col-span-7', color: 'bg-[#10253B]', tag: 'Weeks 1–3' },
-                    { name: 'Company Website (Parallel)', start: 'col-start-6 col-span-6', color: 'bg-blue-600', tag: 'Weeks 1–3' },
-                    { name: 'Paper Data Entry & Training', start: 'col-start-11 col-span-2', color: 'bg-emerald-600', tag: 'Week 3' },
-                    { name: 'SEO Launch & Live Handover', start: 'col-start-12 col-span-1', color: 'bg-indigo-600', tag: 'Go-Live' },
+                    { name: 'Discovery & Workshops', start: 'col-start-5 col-span-1', color: 'bg-teal-500', tag: 'Wk 1' },
+                    { name: 'ERP Build (Phases 1–8)', start: 'col-start-6 col-span-5', color: 'bg-[#10253B]', tag: 'Weeks 2–6' },
+                    { name: 'Company Website (Parallel)', start: 'col-start-6 col-span-5', color: 'bg-blue-600', tag: 'Weeks 2–6' },
+                    { name: 'Paper Data Entry & Training', start: 'col-start-10 col-span-2', color: 'bg-emerald-600', tag: 'Weeks 6–7' },
+                    { name: 'Acceptance Tests, SEO & Go-Live', start: 'col-start-12 col-span-1', color: 'bg-indigo-600', tag: 'Wk 8' },
                   ].map((row) => (
                     <div key={row.name} className="grid grid-cols-12 items-center gap-2">
                       <div className="col-span-4 text-xs font-bold text-slate-800">{row.name}</div>
-                      <div className={`${row.start} ${row.color} text-white text-[11px] font-bold py-1.5 px-3 rounded-lg text-center shadow-sm`}>
+                      <div className={`${row.start} ${row.color} text-white text-[11px] font-bold py-1.5 px-2 rounded-lg text-center shadow-sm`}>
                         {row.tag}
                       </div>
                     </div>
@@ -868,11 +901,26 @@ export default function PitchDeck() {
             {/* SLIDE 9: INVESTMENT & NEXT STEPS */}
             {slide === 9 && (
               <div className="flex-1 flex flex-col justify-between gap-5">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-widest text-teal-600">09 · Transparent Investment</p>
-                  <h2 className="text-3xl font-extrabold text-[#10253B] mt-1">
-                    One-Off Package Including Year 1 Cloud Hosting & Support
-                  </h2>
+                <div className="flex flex-wrap items-end justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-widest text-teal-600">09 · Transparent Investment</p>
+                    <h2 className="text-3xl font-extrabold text-[#10253B] mt-1">
+                      One-Off Package Including Year 1 Cloud Hosting & Support
+                    </h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowPricing((v) => !v)}
+                    aria-pressed={showPricing}
+                    className={`inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border text-xs font-bold transition cursor-pointer ${
+                      showPricing
+                        ? 'bg-teal-50 border-teal-300 text-teal-900'
+                        : 'bg-[#10253B] border-[#10253B] text-white hover:bg-slate-800 shadow'
+                    }`}
+                  >
+                    {showPricing ? <EyeOff className="w-4 h-4 text-teal-700" /> : <Eye className="w-4 h-4 text-teal-300" />}
+                    {showPricing ? 'Hide Pricing Figures' : 'Reveal Investment Pricing'}
+                  </button>
                 </div>
 
                 <div className="grid lg:grid-cols-12 gap-6 items-start">
@@ -888,41 +936,41 @@ export default function PitchDeck() {
                       <tbody className="divide-y divide-slate-200 text-xs">
                         <tr>
                           <td className="py-2.5 px-4 font-semibold text-slate-900">Custom Management System (ERP) — All 6 Modules</td>
-                          <td className="py-2.5 px-4 text-right font-bold text-slate-900">₦1,650,000</td>
+                          <td className="py-2.5 px-4 text-right font-bold text-slate-900">{showPricing ? '₦1,850,000' : '••••••'}</td>
                         </tr>
                         <tr>
                           <td className="py-2.5 px-4 font-semibold text-slate-900">Paper Data Entry & Role-Based Staff Training</td>
-                          <td className="py-2.5 px-4 text-right font-bold text-slate-900">₦450,000</td>
+                          <td className="py-2.5 px-4 text-right font-bold text-slate-900">{showPricing ? '₦450,000' : '••••••'}</td>
                         </tr>
                         <tr>
                           <td className="py-2.5 px-4 font-semibold text-slate-900">Professional Company Website (Plumbing + GP Tanks)</td>
-                          <td className="py-2.5 px-4 text-right font-bold text-slate-900">₦500,000</td>
+                          <td className="py-2.5 px-4 text-right font-bold text-slate-900">{showPricing ? '₦550,000' : '••••••'}</td>
                         </tr>
                         <tr>
                           <td className="py-2.5 px-4 font-semibold text-slate-900">Nationwide Digital Marketing & SEO Launch</td>
-                          <td className="py-2.5 px-4 text-right font-bold text-slate-900">₦250,000</td>
+                          <td className="py-2.5 px-4 text-right font-bold text-slate-900">{showPricing ? '₦250,000' : '••••••'}</td>
                         </tr>
                         <tr>
                           <td className="py-2.5 px-4 font-semibold text-slate-900">Cloud Hosting, Daily Backups & IT Support (Year 1)</td>
-                          <td className="py-2.5 px-4 text-right font-bold text-slate-900">₦350,000</td>
+                          <td className="py-2.5 px-4 text-right font-bold text-slate-900">{showPricing ? '₦400,000' : '••••••'}</td>
                         </tr>
                         <tr className="bg-slate-100/80">
                           <td className="py-2.5 px-4 font-bold text-slate-700">Subtotal (Before VAT)</td>
-                          <td className="py-2.5 px-4 text-right font-extrabold text-slate-900">₦3,200,000</td>
+                          <td className="py-2.5 px-4 text-right font-extrabold text-slate-900">{showPricing ? '₦3,500,000' : 'Hidden'}</td>
                         </tr>
                         <tr>
                           <td className="py-2 px-4 text-slate-600">VAT (7.5%)</td>
-                          <td className="py-2 px-4 text-right font-semibold text-slate-700">₦240,000</td>
+                          <td className="py-2 px-4 text-right font-semibold text-slate-700">{showPricing ? '₦262,500' : '••••••'}</td>
                         </tr>
                         <tr className="bg-teal-50">
                           <td className="py-3 px-4 font-extrabold text-sm text-[#10253B]">Total Payable (Incl. VAT)</td>
-                          <td className="py-3 px-4 text-right font-extrabold text-base text-teal-800">₦3,440,000</td>
+                          <td className="py-3 px-4 text-right font-extrabold text-base text-teal-800">{showPricing ? '₦3,762,500' : 'Click Reveal'}</td>
                         </tr>
                       </tbody>
                     </table>
                     <div className="px-4 py-2.5 bg-white border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
                       <span>Only recurring fee from Year 2 onwards (Hosting, Backups & Support):</span>
-                      <strong className="text-[#10253B]">₦350,000 / year</strong>
+                      <strong className="text-[#10253B]">{showPricing ? '₦400,000 / year' : 'Hidden'}</strong>
                     </div>
                   </div>
 
@@ -933,7 +981,7 @@ export default function PitchDeck() {
                       <div className="space-y-2">
                         <div className="flex items-center justify-between text-sm">
                           <span className="font-semibold text-slate-700">On Signing (60%)</span>
-                          <span className="font-extrabold text-[#10253B]">₦2,064,000</span>
+                          <span className="font-extrabold text-[#10253B]">{showPricing ? '₦2,257,500' : '••••••'}</span>
                         </div>
                         <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden flex">
                           <div className="w-[60%] bg-teal-500 h-full" />
@@ -941,7 +989,7 @@ export default function PitchDeck() {
                         </div>
                         <div className="flex items-center justify-between text-sm">
                           <span className="font-semibold text-slate-700">On ERP Go-Live & Website Launch (40%)</span>
-                          <span className="font-extrabold text-blue-700">₦1,376,000</span>
+                          <span className="font-extrabold text-blue-700">{showPricing ? '₦1,505,000' : '••••••'}</span>
                         </div>
                       </div>
                     </div>

@@ -17,6 +17,8 @@ import {
   Truck,
   Sparkles,
   X,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import BrandLogo from '../components/BrandLogo';
 import { apiRequest, formatNaira } from '../lib/api';
@@ -24,6 +26,7 @@ import { apiRequest, formatNaira } from '../lib/api';
 export default function Website() {
   const [bootstrap, setBootstrap] = useState({ businesses: [], locations: [], products: [] });
   const [activeFilter, setActiveFilter] = useState('All');
+  const [showPrices, setShowPrices] = useState(false);
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [quoteSubmitted, setQuoteSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -304,20 +307,46 @@ export default function Website() {
               Stock counts below pull directly from the live Snitstores ERP backend across all warehouses and outlets.
             </p>
           </div>
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap -mx-4 px-4 sm:mx-0 sm:px-0">
-            {filterTabs.map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActiveFilter(tab)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition cursor-pointer ${
-                  activeFilter === tab
-                    ? 'bg-[#10253B] text-white shadow'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+            {/* Price Visibility Toggle (Hidden by default) */}
+            <button
+              type="button"
+              onClick={() => setShowPrices((v) => !v)}
+              aria-pressed={showPrices}
+              className={`inline-flex items-center justify-between sm:justify-start gap-2.5 px-3.5 py-2 rounded-xl border text-xs font-bold transition cursor-pointer shrink-0 ${
+                showPrices
+                  ? 'bg-teal-50 border-teal-300 text-teal-900'
+                  : 'bg-slate-100 border-slate-300 text-slate-700 hover:bg-slate-200/70'
+              }`}
+            >
+              <span className="inline-flex items-center gap-1.5">
+                {showPrices ? <Eye className="w-3.5 h-3.5 text-teal-600" /> : <EyeOff className="w-3.5 h-3.5 text-slate-500" />}
+                {showPrices ? 'Prices Visible' : 'Show Prices'}
+              </span>
+              <span
+                className={`w-9 h-5 rounded-full p-0.5 transition-colors flex items-center ${
+                  showPrices ? 'bg-teal-600 justify-end' : 'bg-slate-300 justify-start'
                 }`}
               >
-                {tab}
-              </button>
-            ))}
+                <span className="w-4 h-4 rounded-full bg-white shadow-sm block" />
+              </span>
+            </button>
+
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap -mx-4 px-4 sm:mx-0 sm:px-0">
+              {filterTabs.map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setActiveFilter(tab)}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition cursor-pointer ${
+                    activeFilter === tab
+                      ? 'bg-[#10253B] text-white shadow'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }`}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -350,16 +379,37 @@ export default function Website() {
                 </div>
 
                 <div className="pt-3 border-t border-slate-100 space-y-2">
-                  <div className="flex items-baseline justify-between">
-                    <div>
-                      <p className="text-[10px] uppercase font-bold text-slate-400">Retail</p>
-                      <p className="text-base font-extrabold text-[#10253B]">{formatNaira(p.retail_price)}</p>
+                  {showPrices ? (
+                    <div className="flex items-baseline justify-between">
+                      <div>
+                        <p className="text-[10px] uppercase font-bold text-slate-400">Retail</p>
+                        <p className="text-base font-extrabold text-[#10253B]">{formatNaira(p.retail_price)}</p>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-[10px] uppercase font-bold text-teal-600">Wholesale</p>
+                        <p className="text-sm font-bold text-teal-700">{formatNaira(p.wholesale_price)}</p>
+                      </div>
                     </div>
-                    <div className="text-right">
-                      <p className="text-[10px] uppercase font-bold text-teal-600">Wholesale</p>
-                      <p className="text-sm font-bold text-teal-700">{formatNaira(p.wholesale_price)}</p>
+                  ) : (
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold text-slate-500">Price on Request</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setForm((f) => ({
+                            ...f,
+                            division: p.business_code === 'GPTANK' ? 'GP Tanks' : 'Plumbing & Sanitaryware',
+                            message: `Please send retail & wholesale pricing for: ${p.name} (${p.sku}).`,
+                          }));
+                          setQuoteSubmitted(false);
+                          setQuoteOpen(true);
+                        }}
+                        className="text-xs font-bold text-teal-700 hover:text-teal-800 hover:underline cursor-pointer"
+                      >
+                        Request Quote →
+                      </button>
                     </div>
-                  </div>
+                  )}
                   {p.pack_unit && (
                     <p className="text-[11px] text-blue-700 bg-blue-50 px-2 py-1 rounded-md font-semibold text-center">
                       Sold in {p.base_unit}s or {p.pack_unit}s ({p.pack_conversion} {p.base_unit}s/{p.pack_unit})

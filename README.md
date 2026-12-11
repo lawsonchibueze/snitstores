@@ -10,7 +10,7 @@ Prepared by **Appnovia Solutions** for **Snitstores** (*Plumbing Materials & Bat
    - Interactive Outlets & 6 Warehouses directory + Live Quotation Request form (saves directly to the ERP Dashboard).
 
 2. **Interactive 10-Slide Executive Proposal Deck (`/pitch`)**
-   - Keyboard & click navigable slide presentation summarizing the 11-page Appnovia proposal visually: unified multi-warehouse architecture, 7 challenges solved, 6 ERP modules, 5-stage transfer discrepancy workflow, interactive 10-role RBAC explorer, dual-business separation, 3-week delivery roadmap, 14 acceptance tests, and exact ₦3.2M (+7.5% VAT = ₦3.44M) investment & 60/40 milestones.
+   - Keyboard & click navigable slide presentation summarizing the Appnovia proposal visually: unified multi-warehouse architecture, 7 challenges solved, 6 ERP modules, 5-stage transfer discrepancy workflow, interactive 10-role RBAC explorer, dual-business separation, 8-week delivery roadmap, 14 acceptance tests, and exact ₦3.5M (+7.5% VAT = ₦3.7625M) investment, ₦400k/year annual renewal, and 60/40 milestones (with price visibility toggle hidden by default).
 
 3. **Functional Full-Stack ERP Demo (`/login` → `/erp/*`)**
    - **Real SQLite Database (`node:sqlite`) + Express 5 REST API**: Every sale, transfer, price edit, new warehouse, customer instalment, return quarantine, purchase order, and expense persists in `server/data/snitstores.db`.
